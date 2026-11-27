@@ -1,0 +1,15 @@
+{
+  "name": "Windows 10 Auto",
+  "image": "://microsoft.com",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "postStartCommand": "docker run -d --name windows -p 8006:8006 -p 3389:3389/tcp --device=/dev/kvm --device=/dev/net/tun --cap-add NET_ADMIN -e VERSION=win10-ltsc -e RAM_SIZE=6G -e CPU_CORES=2 -e DISK_SIZE=24G dockurr/windows",
+  "forwardPorts":,
+  "portsAttributes": {
+    "8006": {
+      "label": "Windows Desktop",
+      "onAutoForward": "openBrowser"
+    }
+  }
+}
